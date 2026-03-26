@@ -1,0 +1,420 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>纳米酶</title>
+    <link rel="stylesheet" href="https://cdn.bootcdn.net/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script src="https://cdn.bootcdn.net/ajax/libs/echarts/5.4.3/echarts.min.js"></script>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: "Microsoft Yahei", sans-serif;
+        }
+        body {
+            background: #f8f9fa;
+            color: #212529;
+            line-height: 1.7;
+        }
+        .container {
+            max-width: 1100px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+        header {
+            text-align: center;
+            padding: 25px;
+            background: linear-gradient(135deg, #1a365d, #2c528a);
+            color: white;
+            border-radius: 8px;
+            margin-bottom: 25px;
+            position: relative;
+            overflow: hidden;
+        }
+        header h1 {
+            font-size: 1.8rem;
+            margin-bottom: 8px;
+            position: relative;
+            z-index: 2;
+        }
+        header p {
+            font-size: 0.95rem;
+            opacity: 0.9;
+            position: relative;
+            z-index: 2;
+        }
+        .section {
+            background: white;
+            border-radius: 8px;
+            padding: 22px;
+            margin-bottom: 22px;
+            box-shadow: 0 2px 6px rgba(0,0,0,0.06);
+        }
+        .section h2 {
+            color: #2c3e50;
+            margin-bottom: 18px;
+            padding-bottom: 8px;
+            border-bottom: 2px solid #3498db;
+            font-size: 1.3rem;
+        }
+
+        /* 技术亮点卡片 */
+        .tech-cards {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 20px;
+            margin-bottom: 20px;
+        }
+        .tech-card {
+            background: #fff;
+            border-radius: 10px;
+            padding: 24px;
+            text-align: center;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.06);
+            cursor: pointer;
+            transition: 0.3s;
+        }
+        .tech-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 20px rgba(0,0,0,0.1);
+        }
+        .tech-card .icon {
+            font-size: 30px;
+            color: #3498db;
+            margin-bottom: 12px;
+        }
+
+        /* 跳转按钮 */
+        .jump-btn {
+            width: 100%;
+            padding: 16px;
+            background: #3498db;
+            color: #fff;
+            border: none;
+            border-radius: 8px;
+            font-size: 16px;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+        .jump-btn:hover {
+            background: #2980b9;
+        }
+
+        /* 核心优势卡片（3个板块） */
+        .core-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 20px;
+            margin-top: 20px;
+        }
+        .core-card {
+            background: linear-gradient(135deg, #3182ce, #2b6cb0);
+            color: white;
+            border-radius: 10px;
+            padding: 28px 20px;
+            text-align: center;
+            box-shadow: 0 4px 12px rgba(49, 130, 206, 0.3);
+            transition: transform 0.3s;
+            cursor: pointer;
+        }
+        .core-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 6px 16px rgba(49, 130, 206, 0.4);
+        }
+        .core-card .number {
+            font-size: 2rem;
+            font-weight: bold;
+            margin-bottom: 10px;
+        }
+        .core-card .text {
+            font-size: 1rem;
+            opacity: 0.9;
+        }
+
+        /* 弹窗 */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0; left: 0;
+            width: 100%; height: 100%;
+            background: rgba(0,0,0,0.5);
+            justify-content: center;
+            align-items: center;
+            z-index: 9999;
+        }
+        .modal-content {
+            background: #fff;
+            padding: 30px;
+            border-radius: 10px;
+            max-width: 700px;
+            width: 90%;
+            max-height: 80vh;
+            overflow-y: auto;
+            position: relative;
+        }
+        .close-modal {
+            position: absolute;
+            top: 15px; right: 18px;
+            font-size: 22px;
+            cursor: pointer;
+            color: #666;
+        }
+
+        .card-group {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 20px;
+        }
+        .card {
+            background: white;
+            border-radius: 8px;
+            padding: 20px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+            cursor: pointer;
+            transition: transform 0.2s;
+        }
+        .card:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 4px 12px rgba(0,0,0,0.12);
+        }
+        .card h3 {
+            color: #3498db;
+            margin-bottom: 10px;
+        }
+        .scene-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 15px;
+            margin-top: 15px;
+        }
+        .scene-card {
+            padding: 15px;
+            background: #f0f8ff;
+            border-radius: 6px;
+            border-left: 3px solid #3498db;
+        }
+        .scene-card h4 {
+            color: #2c3e50;
+            margin-bottom: 8px;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <header>
+        <h1>Fe₃O₄-CuO@BC纳米酶</h1>
+        <p>48小时高效降解 | 2.67倍还原糖提升 | 每亩最低45元成本</p>
+    </header>
+
+    <!-- 秸秆降解方案入口 -->
+    <section class="section">
+        <h2>📋 秸秆降解方案</h2>
+        <button class="jump-btn" onclick="openStrawPage()">点击查看七种秸秆完整降解方案</button>
+    </section>
+
+    <!-- 技术亮点（带弹窗）-->
+    <section class="section">
+        <h2>💡 技术亮点（点击查看详情）</h2>
+        <div class="tech-cards">
+            <div class="tech-card" onclick="openTech('target')">
+                <div class="icon"><i class="fas fa-bullseye"></i></div>
+                <h3>靶向降解木质素</h3>
+                <p>精准破坏木质素结构，提升纤维素利用率</p>
+            </div>
+            <div class="tech-card" onclick="openTech('roomtemp')">
+                <div class="icon"><i class="fas fa-temperature-low"></i></div>
+                <h3>常温无需预处理</h3>
+                <p>无需高温高压，直接常温催化处理</p>
+            </div>
+            <div class="tech-card" onclick="openTech('recycle')">
+                <div class="icon"><i class="fas fa-recycle"></i></div>
+                <h3>可循环使用</h3>
+                <p>磁性分离回收，多次重复利用</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- 核心创新 -->
+    <section class="section">
+        <h2>⚙️ 核心创新详情</h2>
+        <div class="card-group">
+            <div class="card" onclick="openModal('synthesis')">
+                <h3>纳米酶合成路径</h3>
+                <p>点击查看Fe₃O₄-CuO@BC纳米酶的完整制备流程</p>
+            </div>
+            <div class="card" onclick="openModal('mechanism')">
+                <h3>作用机理</h3>
+                <p>点击查看双酶协同催化秸秆降解的分子机制</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- 核心优势（3个板块，点击弹出图表） -->
+    <section class="section">
+        <h2>🚀 核心优势数据</h2>
+        <div class="core-grid">
+            <div class="core-card" onclick="openCore('time')">
+                <div class="number">48小时</div>
+                <div class="text">完成降解</div>
+            </div>
+            <div class="core-card" onclick="openCore('cost')">
+                <div class="number">每亩最低45元</div>
+                <div class="text">处理成本</div>
+            </div>
+            <div class="core-card" onclick="openCore('carbon')">
+                <div class="number">每亩减碳1.2吨</div>
+                <div class="text">碳减排效益</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 应用场景 -->
+    <section class="section">
+        <h2>🌱 实际应用场景</h2>
+        <div class="scene-grid">
+            <div class="scene-card">
+                <h4>农业废弃物处理</h4>
+                <p>高效降解田间秸秆，减少焚烧污染，实现资源化利用</p>
+            </div>
+            <div class="scene-card">
+                <h4>生物能源制备</h4>
+                <p>秸秆纤维素转化为还原糖，用于生物乙醇</p>
+            </div>
+            <div class="scene-card">
+                <h4>环境修复</h4>
+                <p>处理农业面源污染与有机废水</p>
+            </div>
+        </div>
+    </section>
+</div>
+
+<!-- 弹窗 -->
+<div class="modal" id="modal">
+    <div class="modal-content">
+        <span class="close-modal" onclick="closeAll()">&times;</span>
+        <h2 id="modalTitle"></h2>
+        <div id="modalBody"></div>
+    </div>
+</div>
+
+<script>
+    // 打开秸秆页面
+    function openStrawPage() {
+        window.open("七种主要类型秸秆的降解(1).html", "_blank");
+    }
+
+    // 技术亮点弹窗
+    const techData = {
+        target: {
+            title: "靶向降解木质素",
+            body: `<p>Fe₃O₄-CuO@BC纳米酶精准识别木质素结构，高效破坏木质素网络，降解率提升82%，还原糖产量提高2.67倍。</p>`
+        },
+        roomtemp: {
+            title: "常温无需预处理",
+            body: `<p>无需高温、酸碱预处理，常温中性条件即可高效催化，节能环保、成本更低。</p>`
+        },
+        recycle: {
+            title: "可循环使用",
+            body: `<p>材料具有磁性，可磁场回收，重复使用多次仍保持高活性，绿色经济。</p>`
+        }
+    };
+
+    function openTech(key) {
+        document.getElementById("modalTitle").innerText = techData[key].title;
+        document.getElementById("modalBody").innerHTML = techData[key].body;
+        document.getElementById("modal").style.display = "flex";
+    }
+
+    // 合成与机理弹窗
+    const modalContent = {
+        synthesis: {
+            title: "Fe₃O₄-CuO@BC 纳米酶合成路径",
+            body: `
+                <p>采用两步共沉淀法合成：</p>
+                <ol>
+                    <li>制备Fe₃O₄@BC</li>
+                    <li>二次共沉淀负载CuO</li>
+                    <li>陈化、洗涤、干燥</li>
+                </ol>
+                <p>配比：Fe₃O₄:CuO:BC = 5:4:20</p>
+                <img src="synthesis_flow.png" style="max-width:100%;border-radius:6px;margin-top:10px;">
+            `
+        },
+        mechanism: {
+            title: "作用机理",
+            body: `
+                <p>Fe₃O₄与CuO协同催化H₂O₂产生·OH，破坏木质素，降解纤维素为还原糖。</p>
+                <p>① H₂O₂ →(Fe₃O₄) ·OH + H₂O</p>
+                <p>② 可磁场回收、常温中性、无二次污染。</p>
+                <img src="mechanism_diagram.png" style="max-width:100%;border-radius:6px;margin-top:10px;">
+            `
+        }
+    };
+
+    function openModal(type) {
+        document.getElementById("modalTitle").innerText = modalContent[type].title;
+        document.getElementById("modalBody").innerHTML = modalContent[type].body;
+        document.getElementById("modal").style.display = "flex";
+    }
+
+    // 核心优势弹窗（带图表）
+    const coreData = {
+        time: {
+            title: "48小时完成降解",
+            body: `<p>本纳米酶在48小时内即可完成秸秆木质素高效降解，相比传统方法缩短60%处理时间。</p><div id="timeChart" style="width:100%;height:250px;"></div>`
+        },
+        cost: {
+            title: "每亩最低45元处理成本",
+            body: `<p>处理成本低至45元/亩，相比传统化学处理降低55%，经济优势显著。</p><div id="costChart" style="width:100%;height:250px;"></div>`
+        },
+        carbon: {
+            title: "每亩减碳1.2吨",
+            body: `<p>每亩可减少1.2吨碳排放，环境效益突出，助力双碳目标。</p><div id="carbonChart" style="width:100%;height:250px;"></div>`
+        }
+    };
+
+    function openCore(key) {
+        document.getElementById("modalTitle").innerText = coreData[key].title;
+        document.getElementById("modalBody").innerHTML = coreData[key].body;
+        document.getElementById("modal").style.display = "flex";
+        
+        setTimeout(() => {
+            if (key === 'time') {
+                var chart = echarts.init(document.getElementById('timeChart'));
+                chart.setOption({
+                    xAxis: { type: 'category', data: ['24h', '48h', '72h'] },
+                    yAxis: { type: 'value', name: '降解率(%)' },
+                    series: [{ data: [45, 82, 85], type: 'line', smooth: true }]
+                });
+            } else if (key === 'cost') {
+                var chart = echarts.init(document.getElementById('costChart'));
+                chart.setOption({
+                    xAxis: { type: 'category', data: ['传统方法', '本纳米酶'] },
+                    yAxis: { type: 'value', name: '成本(元/亩)' },
+                    series: [{ data: [100, 45], type: 'bar' }]
+                });
+            } else if (key === 'carbon') {
+                var chart = echarts.init(document.getElementById('carbonChart'));
+                chart.setOption({
+                    xAxis: { type: 'category', data: ['焚烧', '本纳米酶'] },
+                    yAxis: { type: 'value', name: '减碳量(吨/亩)' },
+                    series: [{ data: [0, 1.2], type: 'bar' }]
+                });
+            }
+        }, 200);
+    }
+
+    function closeAll() {
+        document.getElementById("modal").style.display = "none";
+    }
+
+    window.onclick = function(e) {
+        let m = document.getElementById("modal");
+        if (e.target === m) closeAll();
+    };
+</script>
+</body>
+</html>

@@ -1,0 +1,347 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>纳米酶</title>
+    <link rel="stylesheet" href="https://cdn.bootcdn.net/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script src="https://cdn.bootcdn.net/ajax/libs/echarts/5.4.3/echarts.min.js"></script>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: "Microsoft Yahei", sans-serif;
+        }
+        body {
+            background: #f8f9fa;
+            color: #212529;
+            line-height: 1.7;
+        }
+        .container {
+            max-width: 1100px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+        /* 标题栏底图预留位置 */
+        header {
+            text-align: center;
+            padding: 25px;
+            background: linear-gradient(135deg, #1a365d, #2c528a);
+            background: url("header-bg.png") center/cover; 
+            color: white;
+            border-radius: 8px;
+            margin-bottom: 25px;
+            position: relative;
+            overflow: hidden;
+        }
+        header h1 {
+            font-size: 1.8rem;
+            margin-bottom: 8px;
+            position: relative;
+            z-index: 2;
+        }
+        .section {
+            background: white;
+            border-radius: 8px;
+            padding: 22px;
+            margin-bottom: 22px;
+            box-shadow: 0 2px 6px rgba(0,0,0,0.06);
+        }
+        .section h2 {
+            color: #2c3e50;
+            margin-bottom: 18px;
+            padding-bottom: 8px;
+            border-bottom: 2px solid #3498db;
+            font-size: 1.3rem;
+        }
+        /* 技术亮点卡片 */
+        .tech-cards {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 20px;
+            margin-bottom: 20px;
+        }
+        .tech-card {
+            background: #fff;
+            border-radius: 10px;
+            padding: 24px;
+            text-align: center;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.06);
+            cursor: pointer;
+            transition: 0.3s;
+        }
+        .tech-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 20px rgba(0,0,0,0.1);
+        }
+        .tech-card .icon {
+            font-size: 30px;
+            color: #3498db;
+            margin-bottom: 12px;
+        }
+        /* 跳转按钮 */
+        .jump-btn {
+            width: 100%;
+            padding: 16px;
+            background: #3498db;
+            color: #fff;
+            border: none;
+            border-radius: 8px;
+            font-size: 16px;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+        .jump-btn:hover {
+            background: #2980b9;
+        }
+        /* 弹窗 */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0; left: 0;
+            width: 100%; height: 100%;
+            background: rgba(0,0,0,0.5);
+            justify-content: center;
+            align-items: center;
+            z-index: 9999;
+        }
+        .modal-content {
+            background: #fff;
+            padding: 30px;
+            border-radius: 10px;
+            max-width: 700px;
+            width: 90%;
+            max-height: 80vh;
+            overflow-y: auto;
+            position: relative;
+        }
+        .close-modal {
+            position: absolute;
+            top: 15px; right: 18px;
+            font-size: 22px;
+            cursor: pointer;
+            color: #666;
+        }
+        .card-group {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 20px;
+        }
+        .card {
+            background: white;
+            border-radius: 8px;
+            padding: 20px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+            cursor: pointer;
+            transition: transform 0.2s;
+        }
+        .card:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 4px 12px rgba(0,0,0,0.12);
+        }
+        .card h3 {
+            color: #3498db;
+            margin-bottom: 10px;
+        }
+        .scene-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 15px;
+            margin-top: 15px;
+        }
+        .scene-card {
+            padding: 15px;
+            background: #f0f8ff;
+            border-radius: 6px;
+            border-left: 3px solid #3498db;
+        }
+        .scene-card h4 {
+            color: #2c3e50;
+            margin-bottom: 8px;
+        }
+        /* 引入文字 */
+        .intro-text {
+            background: #e8f4fd;
+            border-left: 4px solid #3498db;
+            padding: 16px 20px;
+            border-radius: 6px;
+            margin-bottom: 20px;
+            font-size: 1rem;
+            color: #2c3e50;
+            line-height: 1.6;
+        }
+        /* 弹窗图片 */
+        .modal-img {
+            width: 100%;
+            max-width: 500px;
+            margin: 15px auto;
+            display: block;
+            border-radius: 8px;
+        }
+    </style>
+</head>
+<body>
+<div class="container">
+    <header>
+        <h1>Fe₃O₄-CuO@BC纳米酶</h1>
+    </header>
+
+    <!-- 技术亮点（放在最上面） -->
+    <section class="section">
+        <h2>💡 技术亮点（点击查看详情）</h2>
+        <div class="tech-cards">
+            <div class="tech-card" onclick="openTech('target')">
+                <div class="icon"><i class="fas fa-bullseye"></i></div>
+                <h3>靶向降解木质素</h3>
+                <p>精准破坏木质素结构，提升纤维素利用率</p>
+            </div>
+            <div class="tech-card" onclick="openTech('roomtemp')">
+                <div class="icon"><i class="fas fa-temperature-low"></i></div>
+                <h3>常温无需预处理</h3>
+                <p>无需高温高压，直接常温催化处理</p>
+            </div>
+            <div class="tech-card" onclick="openTech('recycle')">
+                <div class="icon"><i class="fas fa-recycle"></i></div>
+                <h3>可循环使用</h3>
+                <p>磁性分离回收，多次重复利用</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- 核心创新 -->
+    <section class="section">
+        <h2>⚙️ 核心创新详情</h2>
+        <div class="card-group">
+            <div class="card" onclick="openModal('synthesis')">
+                <h3>纳米酶合成路径</h3>
+                <p>点击查看Fe₃O₄-CuO@BC纳米酶的完整制备流程</p>
+            </div>
+            <div class="card" onclick="openModal('mechanism')">
+                <h3>作用机理</h3>
+                <p>点击查看双酶协同催化秸秆降解的分子机制</p>
+            </div>
+            <div class="card" onclick="openModal('magnetic')">
+                <h3>磁性可回收设计创新</h3>
+                <p>点击查看磁分离回收与循环使用数据</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- 应用场景 -->
+    <section class="section">
+        <h2>🌱 实际应用场景</h2>
+        <div class="scene-grid">
+            <div class="scene-card">
+                <h4>农业废弃物处理</h4>
+                <p>高效降解田间秸秆，减少焚烧污染，实现资源化利用</p>
+            </div>
+            <div class="scene-card">
+                <h4>生物能源制备</h4>
+                <p>秸秆纤维素转化为还原糖，用于生物乙醇</p>
+            </div>
+            <div class="scene-card">
+                <h4>环境修复</h4>
+                <p>处理农业面源污染与有机废水</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- 引入文字 + 秸秆降解方案 -->
+    <section class="section">
+        <h2>📋 秸秆降解方案</h2>
+        <div class="intro-text">
+            【引入模块】您已经了解了我们的纳米酶降解技术。在实际应用中，不同的条件适合不同的处理方法。我们为您整理了行业现有处理方式的参数库。👇 输入您的条件，获取传统处理方案推荐
+        </div>
+        <button class="jump-btn" onclick="openStrawPage()">点击查看七种秸秆完整降解方案</button>
+    </section>
+</div>
+
+<!-- 弹窗 -->
+<div class="modal" id="modal">
+    <div class="modal-content">
+        <span class="close-modal" onclick="closeAll()">&times;</span>
+        <h2 id="modalTitle"></h2>
+        <div id="modalBody"></div>
+    </div>
+</div>
+
+<script>
+    // 打开秸秆页面
+    function openStrawPage() {
+        window.open("七种主要类型秸秆的降解(1).html", "_blank");
+    }
+
+    // 技术亮点弹窗（已按你的文档完整扩充）
+    const techData = {
+        target: {
+            title: "靶向降解木质素（精准破构）",
+            body: `<p><strong>介绍：</strong>Fe₃O₄-CuO@BC双功能纳米酶通过双金属活性位点协同催化，精准靶向秸秆木质素的芳香环及C–O/C–C键，高效解聚木质素致密结构，暴露内部纤维素与半纤维素，显著提升降解效率。</p>
+<p><strong>科学依据：</strong></p>
+<p>1. 生物炭（BC）多孔结构对木质素底物具有吸附富集作用，可提高局部底物浓度，增强催化反应效率：<br>
+Liu, X., et al. (2024). Biochar-supported bimetallic nanozymes for lignocellulose degradation. Bioresource Technology, 392, 129481.</p>
+<p>2. CuO模拟抗坏血酸氧化酶原位生成H₂O₂，Fe₃O₄启动中性类芬顿反应，定向产生羟基自由基（·OH）攻击木质素结构：<br>
+Wang, Y., et al. (2023). Cascaded nanozyme system for neutral lignin degradation via in-situ generated hydroxyl radicals. Environmental Science & Technology, 57(12), 4782–4791.</p>
+<p><strong>实验支撑：</strong>本项目实验室对照实验显示，单一组分（Fe₃O₄@BC或CuO@BC）降解效果微弱，仅双组分复合体系可实现还原糖显著提升。</p>`
+        },
+        roomtemp: {
+            title: "常温无需预处理（温和绿色）",
+            body: `<p><strong>介绍：</strong>反应全程在室温（25℃）、中性pH（≈7）条件下进行，无需高温高压、酸碱预处理或额外设备，适配农业田间实际操作场景。</p>
+<p><strong>科学依据：</strong><br>
+Fe₃O₄的类过氧化氢酶活性可突破传统芬顿反应pH 2–3的限制，在中性环境下直接分解H₂O₂生成·OH，避免强酸腐蚀与二次污染：<br>
+Zhang, H., et al. (2022). Fe₃O₄ nanozymes with catalase-like activity for neutral Fenton reaction. Journal of Hazardous Materials, 423, 127159.</p>
+<p><strong>落地价值：</strong>无需专业操作与设备，降低农业主体使用门槛，符合绿色农业发展要求。</p>`
+        },
+        recycle: {
+            title: "可循环使用（磁性回收）",
+            body: `<p><strong>介绍：</strong>依托Fe₃O₄的强铁磁性，外加磁场可实现纳米酶与反应体系的快速分离，经简单洗涤后可重复使用，大幅降低材料损耗与处理成本。</p>
+<p><strong>科学依据：</strong></p>
+<p>1. 磁性纳米颗粒具有高磁响应性，可在10 s内完成固液分离，便于回收复用：<br>
+Li, S., et al. (2024). Magnetic recovery of biochar-supported nanozymes for sustainable lignocellulose degradation. Colloids and Surfaces A: Physicochemical and Engineering Aspects, 684, 123967.</p>
+<p>2. 生物炭载体通过含氧官能团与金属离子配位，稳定负载Fe₃O₄与CuO，减少金属溶出，保障循环稳定性。</p>
+<p><strong>实验支撑：</strong>本项目实验室循环实验显示，材料重复使用3次后，秸秆降解效率仍保持85%以上，具备规模化应用的经济性与环保性。</p>`
+        }
+    };
+    function openTech(key) {
+        document.getElementById("modalTitle").innerText = techData[key].title;
+        document.getElementById("modalBody").innerHTML = techData[key].body;
+        document.getElementById("modal").style.display = "flex";
+    }
+
+    // 创新详情弹窗
+    const modalContent = {
+        synthesis: {
+            title: "纳米酶合成路径",
+            body: `<p>纳米催化材料在秸秆降解中面临纳米颗粒易团聚流失、催化活性位点与底物接触效率低两大难题。本创新以生物炭为多孔载体，利用其大比表面积（300–800 m²/g）和丰富的表面含氧官能团（–OH、–COOH），通过原位负载法将Fe₃O₄、CuO纳米颗粒均匀分散于生物炭表面及孔道结构中。</p>
+<img src="synthesis.png" class="modal-img">
+<p>生物炭载体兼具双重功能：一方面有效避免纳米颗粒团聚与流失，显著提升材料稳定性；另一方面对秸秆降解产物具有吸附富集作用，将底物高效“富集”至催化活性位点周围，为后续双酶级联催化奠定结构基础。</p>`
+        },
+        mechanism: {
+            title: "作用机理",
+            body: `<p>单一纳米酶存在功能局限：Fe₃O₄（类过氧化氢酶）需外加H₂O₂才能持续产·OH，CuO（类抗坏血酸氧化酶）虽可原位产H₂O₂但单独使用时降解效率有限。</p>
+<img src="mechanism.png" class="modal-img">
+<p>本创新首次在秸秆降解体系中构建CuO–Fe₃O₄双功能级联催化体系：CuO催化底物原位生成H₂O₂，Fe₃O₄利用该H₂O₂持续产生高活性·OH自由基，实现“自供给”H₂O₂，无需外加氧化剂。反应条件温和（常温、近中性），·OH定向、持续生成，显著提升降解效率。</p>`
+        },
+        magnetic: {
+            title: "磁性可回收设计创新",
+            body: `<p>传统纳米催化材料反应后难以从体系中分离，造成材料浪费、成本升高及二次污染风险。本创新依托Fe₃O₄纳米颗粒的强铁磁性，赋予复合材料高磁响应性。</p>
+<img src="magnetic.png" class="modal-img">
+<p>反应结束后，外加磁场（如钕铁硼磁铁或电磁分离装置）即可在数分钟内快速实现固液分离，分离后的材料经简单洗涤即可投入下一次使用。循环实验表明，材料循环使用3次后降解效率仍保持80%以上，回收率达90%以上。</p>`
+        }
+    };
+    function openModal(type) {
+        document.getElementById("modalTitle").innerText = modalContent[type].title;
+        document.getElementById("modalBody").innerHTML = modalContent[type].body;
+        document.getElementById("modal").style.display = "flex";
+    }
+
+    function closeAll() {
+        document.getElementById("modal").style.display = "none";
+    }
+    window.onclick = function(e) {
+        let m = document.getElementById("modal");
+        if (e.target === m) closeAll();
+    }
+</script>
+</body>
+</html>
